@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organic Living Blog, Science Studies & Farm Kitchen Recipes | FreshMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2 sm:gap-4">
+        
+        <!-- Brand Logo -->
+        <a href="index.html" class="brand-logo-container group">
+          <div class="brand-icon-box group-hover:scale-105 transition-transform duration-300">
+            <i class="fa-solid fa-leaf text-white text-base"></i>
+          </div>
+          <span class="brand-logo-text text-xl sm:text-2xl">
+            <span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm text-slate-700 dark:text-slate-200">
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition font-medium">
+              Home <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition"></i>
+            </button>
+            <div class="absolute top-full left-0 w-56 bg-white dark:bg-slate-900 shadow-xl rounded-2xl border border-slate-100 dark:border-slate-800 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-xs">Home 1 - Superstore</a>
+              <a href="home-farm-service.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-xs">Home 2 - Farm Service</a>
+            </div>
+          </div>
+          <a href="about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">About Us</a>
+          <a href="products.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Products</a>
+          <a href="farm-sourcing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Farm Sourcing</a>
+          <a href="seasonal-guide.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Seasonal Guide</a>
+          <a href="pricing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Pricing</a>
+          <a href="blog.html" class="text-emerald-600 dark:text-emerald-400 font-bold py-2 transition">Blog</a>
+          <a href="contact.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Explicit LTR / RTL Switcher -->
+          <button type="button" class="rtl-toggle-btn px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 transition" title="Toggle Layout Direction">
+            <i class="fa-solid fa-right-left text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+            <span class="rtl-toggle-label text-[11px]">LTR</span>
+          </button>
+
+          <!-- Dark/Light Theme Switcher -->
+          <button type="button" class="theme-toggle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+            <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+          </button>
+
+          <!-- Cart Drawer Button -->
+          <button type="button" class="cart-drawer-open-btn relative p-2 sm:px-3.5 sm:py-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 rounded-xl text-emerald-700 dark:text-emerald-300 font-semibold text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-basket-shopping text-sm sm:text-base text-emerald-600"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span class="cart-badge-count absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">3</span>
+          </button>
+
+          <a href="login.html" class="hidden md:inline-flex px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-white dark:text-slate-900 text-white text-xs font-bold transition items-center gap-1.5">
+            <i class="fa-solid fa-user text-xs"></i><span>Sign In</span>
+          </a>
+
+          <button type="button" class="mobile-menu-open-btn lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="mobile-nav-drawer fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between overflow-y-auto">
+    <div class="p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+          <span class="brand-logo-text text-xl"><span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span></span>
+        </a>
+        <button class="mobile-menu-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="mt-6 flex flex-col space-y-2 text-sm font-medium">
+        <a href="index.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+        <a href="about.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">About Us</a>
+        <a href="products.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Products</a>
+        <a href="blog.html" class="p-2 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-600 font-bold">Blog</a>
+        <a href="contact.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="cart-drawer fixed top-0 right-0 bottom-0 w-96 max-w-[90vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900 dark:text-white text-base">Your Fresh Basket</h3>
+      <button class="cart-drawer-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items-container" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+    <div class="p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+      <div class="flex items-center justify-between mb-4 text-sm font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$14.27</span>
+      </div>
+      <a href="contact.html" class="block w-full py-3 bg-emerald-600 text-white font-bold text-sm text-center rounded-2xl">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Header Banner -->
+  <section class="py-16 bg-gradient-to-b from-emerald-50 dark:from-emerald-950/20 to-transparent border-b border-slate-100 dark:border-slate-800 text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">Farm Stories & Scientific Research</span>
+      <h1 class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">The FreshMart Journal</h1>
+      <p class="text-base text-slate-600 dark:text-slate-300 mt-3 max-w-2xl mx-auto">
+        Explore clinical nutrition studies, soil microbiomics research, chef kitchen guides, and heirloom fruit preservation stories.
+      </p>
+
+      <!-- Search Input -->
+      <div class="max-w-md mx-auto mt-6 relative">
+        <input id="blogSearchInput" type="text" oninput="filterBlogSearch()" placeholder="Search articles, recipes, studies..." class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs focus:outline-none focus:border-emerald-500 shadow-sm text-slate-900 dark:text-white" />
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+        <button onclick="filterBlogCategory('all', this)" class="blog-tab-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-md transition">All Articles</button>
+        <button onclick="filterBlogCategory('recipes', this)" class="blog-tab-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">Chef Recipes</button>
+        <button onclick="filterBlogCategory('science', this)" class="blog-tab-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">Soil Science & Studies</button>
+        <button onclick="filterBlogCategory('hacks', this)" class="blog-tab-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">Kitchen Hacks</button>
+        <button onclick="filterBlogCategory('stories', this)" class="blog-tab-btn px-4 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">Grower Stories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles Grid -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="blogGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Article 1: 5 min read (Chef Recipe) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="recipes" data-title="15-minute burrata sun-ripened heirloom tomato salad recipe chef marcus">
+          <div>
+            <a href="blog-details.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-organic absolute top-3 left-3 z-10">Chef Recipe</span>
+              <img src="https://images.unsplash.com/photo-1546470427-e26264be0b11?w=600&auto=format&fit=crop&q=80" alt="Heirloom Tomato Salad" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Summer Fresh</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 5 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-details.html">15-Minute Burrata & Sun-Ripened Heirloom Tomato Salad</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                Make the most of peak summer cherry tomatoes with cold-pressed olive oil, freshly torn basil, and aged balsamic.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Chef Marcus</span>
+            </div>
+            <a href="blog-details.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Recipe &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 2: 8 min read (Soil Science Research Study) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="science" data-title="regenerative soil nutrient-dense mycorrhizal networks science dr maya patel">
+          <div>
+            <a href="blog-soil-science.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-deal absolute top-3 left-3 z-10">Research Study</span>
+              <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&auto=format&fit=crop&q=80" alt="Regenerative Soil" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Agro-Ecology</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 8 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-soil-science.html">Why Regenerative Soil Makes Vegetables 40% More Nutrient-Dense</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                Exploring the fungal mycorrhizal networks that pump essential trace magnesium, zinc, and polyphenols into living plant roots.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Dr. Maya Patel</span>
+            </div>
+            <a href="blog-soil-science.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Study &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 3: 4 min read (Kitchen Storage Hacks) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="hacks" data-title="keep fresh cut herbs crisp 3 weeks storage hacks elena rostova">
+          <div>
+            <a href="blog-kitchen-hacks.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-organic absolute top-3 left-3 z-10">Zero Waste</span>
+              <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?w=600&auto=format&fit=crop&q=80" alt="Herb Storage" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Kitchen Guide</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 4 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-kitchen-hacks.html">How to Keep Fresh Cut Culinary Herbs Crisp for Up to 3 Weeks</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                The water bouquet method and breathability pouch techniques that prevent basil, mint, and cilantro from rotting or browning.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Elena Rostova</span>
+            </div>
+            <a href="blog-kitchen-hacks.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Guide &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 4: 6 min read (Nutritional Study on Vitamin Bioavailability) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="science" data-title="peak season produce 3x vitamin c antioxidant bioavailability science study">
+          <div>
+            <a href="blog-vitamin-nutrition.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-deal absolute top-3 left-3 z-10">Clinical Study</span>
+              <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&auto=format&fit=crop&q=80" alt="Fresh Vine Tomatoes" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Nutritional Science</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 6 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-vitamin-nutrition.html">Why Peak Season Produce Delivers 3x More Vitamin C & Polyphenols</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                Clinical research showing how natural sunlight maturation triggers cellular defense antioxidants that artificial ripening cannot match.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Dr. Maya Patel</span>
+            </div>
+            <a href="blog-vitamin-nutrition.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Study &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 5: 7 min read (Honey Enzyme Laboratory Breakdown) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="hacks" data-title="raw blossom honey supermarket syrup enzyme propolis lab test arthur pendelton">
+          <div>
+            <a href="blog-raw-honey-guide.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-organic absolute top-3 left-3 z-10">Lab Analysis</span>
+              <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&auto=format&fit=crop&q=80" alt="Raw Honey Jar" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Pantry Science</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 7 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-raw-honey-guide.html">Raw Blossom Honey vs Supermarket Syrup: The Live Enzyme Test</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                Why pasteurizing commercial honey destroys natural bee enzymes (diastase, glucose oxidase) and beneficial propolis flavonoids.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Arthur Pendelton</span>
+            </div>
+            <a href="blog-raw-honey-guide.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Analysis &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 6: 10 min read (Grower Heritage Apple Story) -->
+        <article class="blog-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between" data-category="stories" data-title="saving heritage apple varieties pacific northwest clara hernandez grower story">
+          <div>
+            <a href="blog-heritage-apples.html" class="block h-56 overflow-hidden relative">
+              <span class="badge-organic absolute top-3 left-3 z-10">Grower Spotlight</span>
+              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&auto=format&fit=crop&q=80" alt="Apple Orchards" class="w-full h-full object-cover group-hover:scale-108 transition duration-500" />
+            </a>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-emerald-600 uppercase text-[10px]">Heirloom Biodiversity</span>
+                <span class="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg text-[11px]">
+                  <i class="fa-regular fa-clock text-emerald-500"></i> 10 min read
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition leading-snug">
+                <a href="blog-heritage-apples.html">Saving 14 Heritage Apple Varieties in Pacific Northwest Orchards</a>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                How third-generation growers rescued rare, flavorful heirloom stone fruits from extinction and industrialized monoculture.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+              <span class="font-bold text-slate-700 dark:text-slate-300">Clara Hernandez</span>
+            </div>
+            <a href="blog-heritage-apples.html" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              Read Story &rarr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800 text-center text-xs text-slate-500">
+    <a href="index.html" class="brand-logo-container mb-4">
+      <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+      <span class="brand-logo-text text-xl"><span class="text-white">Fresh</span><span class="text-emerald-400">Mart</span></span>
+    </a>
+    <p class="mt-2">&copy; 2026 FreshMart Organic Market. All Rights Reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    let activeCategoryFilter = 'all';
+
+    function filterBlogCategory(category, btnElement) {
+      activeCategoryFilter = category;
+      const tabs = document.querySelectorAll('.blog-tab-btn');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
+        tab.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+      });
+
+      if (btnElement) {
+        btnElement.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
+        btnElement.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border');
+      }
+
+      applyFilters();
+    }
+
+    function filterBlogSearch() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchVal = (document.getElementById('blogSearchInput')?.value || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('.blog-card');
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const titleData = card.getAttribute('data-title') || '';
+        const cardText = card.textContent.toLowerCase();
+
+        const matchesCat = (activeCategoryFilter === 'all' || cat === activeCategoryFilter);
+        const matchesSearch = !searchVal || cardText.includes(searchVal) || titleData.includes(searchVal);
+
+        if (matchesCat && matchesSearch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

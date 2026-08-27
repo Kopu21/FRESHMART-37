@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Harvest Not Found | FreshMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="py-5 px-4 sm:px-8 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="brand-logo-container">
+        <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+        <span class="brand-logo-text text-xl"><span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span></span>
+      </a>
+      <div class="flex items-center gap-2">
+        <button type="button" class="rtl-toggle-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center gap-1">
+          <i class="fa-solid fa-right-left text-[11px] text-emerald-600"></i>
+          <span class="rtl-toggle-label text-[11px]">LTR</span>
+        </button>
+        <button type="button" class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+          <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 404 Main Content -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8 text-center">
+    <div class="max-w-md space-y-6">
+      
+      <div class="w-24 h-24 rounded-3xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-4xl mx-auto shadow-inner animate-float">
+        <i class="fa-solid fa-carrot"></i>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-xs font-black uppercase text-amber-500 tracking-wider">Error 404 &bull; Missing Produce</span>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">Oops! This Harvest Didn't Grow Here.</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto">
+          The page or organic produce you were looking for seems to have been moved or is currently out of season.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <a href="index.html" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-lg shadow-emerald-600/30 transition">
+          Return to Home
+        </a>
+        <a href="products.html" class="px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold rounded-2xl text-xs transition">
+          Browse Products
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="py-4 text-center text-[11px] text-slate-400 border-t border-slate-200/80 dark:border-slate-800/80">
+    &copy; 2026 FreshMart Organic Market.
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

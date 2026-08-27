@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15-Minute Burrata & Sun-Ripened Heirloom Tomato Salad Recipe | FreshMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2 sm:gap-4">
+        
+        <!-- Brand Logo (Single-Line Compulsory Logo with Icon) -->
+        <a href="index.html" class="brand-logo-container group">
+          <div class="brand-icon-box group-hover:scale-105 transition-transform duration-300">
+            <i class="fa-solid fa-leaf text-white text-base"></i>
+          </div>
+          <span class="brand-logo-text text-xl sm:text-2xl">
+            <span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm text-slate-700 dark:text-slate-200">
+          <a href="index.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Home</a>
+          <a href="about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">About Us</a>
+          <a href="products.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Products</a>
+          <a href="farm-sourcing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Farm Sourcing</a>
+          <a href="seasonal-guide.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Seasonal Guide</a>
+          <a href="pricing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Pricing</a>
+          <a href="blog.html" class="text-emerald-600 dark:text-emerald-400 font-bold py-2 transition">Blog</a>
+          <a href="contact.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Contact</a>
+        </nav>
+
+        <!-- Controls (360px, 720px, 1024px) -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Explicit LTR / RTL Switcher -->
+          <button type="button" class="rtl-toggle-btn px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 transition">
+            <i class="fa-solid fa-right-left text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+            <span class="rtl-toggle-label text-[11px]">LTR</span>
+          </button>
+
+          <!-- Dark/Light Theme Switcher -->
+          <button type="button" class="theme-toggle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+            <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+          </button>
+
+          <!-- Cart Drawer Button -->
+          <button type="button" class="cart-drawer-open-btn relative p-2 sm:px-3.5 sm:py-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 rounded-xl text-emerald-700 dark:text-emerald-300 font-semibold text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-basket-shopping text-sm sm:text-base text-emerald-600"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span class="cart-badge-count absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">3</span>
+          </button>
+
+          <a href="login.html" class="hidden md:inline-flex px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-white dark:text-slate-900 text-white text-xs font-bold transition items-center gap-1.5">
+            <i class="fa-solid fa-user text-xs"></i><span>Sign In</span>
+          </a>
+
+          <button type="button" class="mobile-menu-open-btn lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="mobile-nav-drawer fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between overflow-y-auto">
+    <div class="p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+          <span class="brand-logo-text text-xl"><span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span></span>
+        </a>
+        <button class="mobile-menu-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="mt-6 flex flex-col space-y-2 text-sm font-medium">
+        <a href="index.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+        <a href="products.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Products</a>
+        <a href="blog.html" class="p-2 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-600 font-bold">Blog</a>
+        <a href="contact.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="cart-drawer fixed top-0 right-0 bottom-0 w-96 max-w-[90vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900 dark:text-white text-base">Your Fresh Basket</h3>
+      <button class="cart-drawer-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items-container" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+    <div class="p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+      <div class="flex items-center justify-between mb-4 text-sm font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$14.27</span>
+      </div>
+      <a href="contact.html" class="block w-full py-3 bg-emerald-600 text-white font-bold text-sm text-center rounded-2xl">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+    <div class="flex items-center gap-2 text-xs text-slate-400">
+      <a href="index.html" class="hover:text-emerald-500">Home</a>
+      <span>/</span>
+      <a href="blog.html" class="hover:text-emerald-500">Blog</a>
+      <span>/</span>
+      <span class="text-slate-700 dark:text-slate-200 font-bold">15-Minute Heirloom Tomato Salad</span>
+    </div>
+  </div>
+
+  <!-- Main Article & Recipe -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+    
+    <!-- Title & Metadata -->
+    <div class="space-y-4 mb-8">
+      <div class="flex items-center gap-2">
+        <span class="badge-organic static">Chef Kitchen Guide</span>
+        <span class="badge-deal static">5 min read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white leading-tight">
+        15-Minute Burrata & Sun-Ripened Heirloom Tomato Salad
+      </h1>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div class="flex items-center gap-2">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Chef Marcus Vance" class="w-7 h-7 rounded-full object-cover border border-emerald-500" />
+          <span class="font-bold text-slate-800 dark:text-slate-200">By Chef Marcus Vance</span>
+        </div>
+        <span>&bull;</span>
+        <span class="flex items-center gap-1"><i class="fa-solid fa-clock text-emerald-500"></i> Prep Time: 15 Mins</span>
+        <span>&bull;</span>
+        <span class="flex items-center gap-1"><i class="fa-solid fa-utensils text-emerald-500"></i> Servings: 4 People</span>
+        <span>&bull;</span>
+        <span class="flex items-center gap-1"><i class="fa-solid fa-fire text-amber-500"></i> 240 kcal/serving</span>
+      </div>
+    </div>
+
+    <!-- High-Resolution Hero Food Image -->
+    <div class="rounded-3xl overflow-hidden mb-10 shadow-xl border border-slate-100 dark:border-slate-800 relative group">
+      <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb22d2b?w=1200&auto=format&fit=crop&q=80" alt="Fresh Heirloom Tomato Burrata Salad with Basil" class="w-full h-[440px] object-cover group-hover:scale-105 transition duration-500" />
+      <div class="absolute bottom-4 left-4 glass-card px-4 py-2 rounded-xl text-xs font-bold text-slate-900 dark:text-white shadow-md">
+        📸 Peak Season Heirloom Tomato Caprese Salad with Living Basil
+      </div>
+    </div>
+
+    <!-- Ingredients Checklist Card -->
+    <div class="bg-emerald-50 dark:bg-emerald-950/40 p-6 sm:p-8 rounded-3xl border border-emerald-200 dark:border-emerald-800/80 mb-12 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200 dark:border-emerald-800/80 pb-4">
+        <div>
+          <h3 class="text-xl font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-2">
+            <i class="fa-solid fa-basket-shopping text-emerald-600"></i> Farm Fresh Ingredients
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Directly sourced from Green Valley Organics & Artisan Dairies</p>
+        </div>
+        <button onclick="addToCart('Heirloom Salad Bundle', 12.80, 'https://images.unsplash.com/photo-1592417817098-8f3d6eb22d2b?w=200&auto=format&fit=crop&q=80', 'Complete Recipe Kit')" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-cart-plus"></i> Add All Ingredients ($12.80)
+        </button>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 dark:text-slate-200 pt-2">
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>500g</strong> Organic Vine Cherry & Heirloom Tomatoes</span>
+        </li>
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>2 Balls (250g)</strong> Fresh Artisan Burrata Mozzarella</span>
+        </li>
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>1 Bunch</strong> Fresh Italian Genovese Basil Leaves</span>
+        </li>
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>3 tbsp</strong> Cold-Pressed Extra Virgin Olive Oil</span>
+        </li>
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>1 tbsp</strong> 12-Year Aged Balsamic Vinegar Reduction</span>
+        </li>
+        <li class="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-xs">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+          <span><strong>To Taste</strong> Maldon Flaky Sea Salt & Coarse Black Pepper</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Cooking Guide with Visual Photos -->
+    <div class="space-y-12 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+      
+      <!-- Step 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-black text-xs">
+            STEP 1 &bull; 5 MINS
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Slice and Salt the Heirloom Tomatoes</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Slice your heirloom tomatoes into varied wedges and cherry tomatoes into halves. Place in a wide shallow dish and sprinkle generously with Maldon flaky sea salt. Let sit for 5 minutes. The salt draws out natural tomato waters, creating a flavorful sweet dressing foundation.
+          </p>
+        </div>
+        <div class="md:col-span-6">
+          <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&auto=format&fit=crop&q=80" alt="Fresh Tomatoes Sliced" class="rounded-2xl shadow-md w-full h-56 object-cover" />
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 order-2 md:order-1">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80" alt="Fresh Mozzarella and Greens" class="rounded-2xl shadow-md w-full h-56 object-cover" />
+        </div>
+        <div class="md:col-span-6 order-1 md:order-2 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-black text-xs">
+            STEP 2 &bull; 4 MINS
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Plate and Tear the Burrata Cheese</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Arrange the salted tomatoes around your serving platter. Place the fresh burrata balls in the center, and use your fingers to gently tear them open, allowing the rich creamy stracciatella interior to spill over the tomatoes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-black text-xs">
+            STEP 3 &bull; 3 MINS
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Garnish with Fresh Basil & Cold-Pressed Olive Oil</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Tear fresh Genovese basil leaves directly over the dish (tearing by hand preserves the aromatic essential oils without metallic oxidation). Drizzle with 3 tablespoons of premium extra virgin olive oil and aged balsamic glaze. Serve immediately with warm sourdough bread.
+          </p>
+        </div>
+        <div class="md:col-span-6">
+          <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?w=600&auto=format&fit=crop&q=80" alt="Fresh Basil and Olive Oil" class="rounded-2xl shadow-md w-full h-56 object-cover" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Chef Tip Callout -->
+    <div class="mt-12 p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex items-start gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl flex-shrink-0">
+        <i class="fa-solid fa-lightbulb"></i>
+      </div>
+      <div class="space-y-1">
+        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Chef's Golden Rule: Never Refrigerate Your Heirloom Tomatoes</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Cold temperatures below 54&deg;F (12&deg;C) deactivate the enzyme <em>(Z)-3-hexenal</em>, which generates that intoxicating summer tomato fragrance. Always store them on your kitchen counter stem-side down!
+        </p>
+      </div>
+    </div>
+
+    <!-- Back to All Recipes Link -->
+    <div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <a href="blog.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition">
+        &larr; Back to All Blog Articles
+      </a>
+      <a href="products.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-md">
+        Shop Fresh Ingredients &rarr;
+      </a>
+    </div>
+
+  </article>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800 text-center text-xs text-slate-500">
+    <a href="index.html" class="brand-logo-container mb-4">
+      <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+      <span class="brand-logo-text text-xl"><span class="text-white">Fresh</span><span class="text-emerald-400">Mart</span></span>
+    </a>
+    <p class="mt-2">&copy; 2026 FreshMart Organic Market. All Rights Reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

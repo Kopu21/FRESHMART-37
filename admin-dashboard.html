@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard & Analytics | FreshMart Organics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased flex h-screen overflow-hidden selection:bg-emerald-500 selection:text-white">
+
+  <!-- Admin Sidebar -->
+  <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between flex-shrink-0 z-20">
+    <div class="p-6">
+      
+      <!-- Brand Logo (Single-Line Compulsory Logo with Icon) -->
+      <a href="index.html" class="brand-logo-container mb-8">
+        <div class="brand-icon-box">
+          <i class="fa-solid fa-leaf text-white text-base"></i>
+        </div>
+        <span class="brand-logo-text text-xl">
+          <span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span>
+        </span>
+      </a>
+
+      <!-- Sidebar Links -->
+      <nav class="space-y-1.5 text-xs font-semibold">
+        <a href="admin-dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+          <i class="fa-solid fa-chart-pie text-sm"></i>
+          <span>Dashboard Overview</span>
+        </a>
+        <a href="#ordersSection" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-cart-shopping text-sm"></i>
+          <span>Live Orders</span>
+          <span class="ml-auto bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold px-1.5 py-0.5 rounded-full">184</span>
+        </a>
+        <a href="#inventorySection" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-boxes-stacked text-sm"></i>
+          <span>Inventory & Harvests</span>
+          <span class="ml-auto bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold px-1.5 py-0.5 rounded-full">3 Alert</span>
+        </a>
+        <a href="products.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-carrot text-sm"></i>
+          <span>Product Catalog</span>
+        </a>
+        <a href="#inquiriesSection" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-envelope-open-text text-sm"></i>
+          <span>Bulk Inquiries</span>
+        </a>
+        <a href="index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+          <span>View Public Store</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom Profile & Controls -->
+    <div class="p-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <!-- LTR / RTL Direction Switcher -->
+        <button type="button" class="rtl-toggle-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 transition" title="Toggle LTR / RTL">
+          <i class="fa-solid fa-right-left text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+          <span class="rtl-toggle-label text-[11px]">LTR</span>
+        </button>
+
+        <!-- Dark / Light Switcher -->
+        <button type="button" class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition" title="Toggle Theme">
+          <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+          <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Admin Avatar" class="w-9 h-9 rounded-full object-cover border border-emerald-500" />
+        <div class="flex-1 min-w-0">
+          <h5 class="text-xs font-bold text-slate-900 dark:text-white truncate">Sarah Jenkins</h5>
+          <p class="text-[10px] text-slate-400 truncate">Store Operations Mgr</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+    
+    <!-- Top Bar -->
+    <header class="h-20 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-6 flex items-center justify-between flex-shrink-0">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-black text-slate-900 dark:text-white">Store Analytics & Management</h1>
+        <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Hub Active
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="showToast('Data Synced', 'Hub inventory synced with 45 partner farms.', 'info')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-arrows-rotate text-emerald-500"></i> Sync Data
+        </button>
+        <a href="login.html" class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-100 transition">
+          Log Out
+        </a>
+      </div>
+    </header>
+
+    <!-- Dashboard Body -->
+    <main class="p-6 space-y-6 flex-1">
+      
+      <!-- Top KPI Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Revenue</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-dollar-sign"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">$48,290.00</h3>
+            <span class="text-[11px] text-emerald-600 font-bold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-arrow-trend-up"></i> +14.8% from last week
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Today's Orders</span>
+            <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-cart-flatbed"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">184 Crates</h3>
+            <span class="text-[11px] text-blue-600 font-bold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-truck-fast"></i> 94% on-time 2-hr drop
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Active Subscriptions</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">840 Families</h3>
+            <span class="text-[11px] text-amber-600 font-bold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-arrow-trend-up"></i> +32 new this week
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Stock Alerts</span>
+            <div class="w-9 h-9 rounded-xl bg-red-100 dark:bg-red-950 text-red-600 flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">3 Low Stock</h3>
+            <span class="text-[11px] text-red-600 font-bold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-circle-exclamation"></i> Restock dispatched
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Revenue Line Chart -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Weekly Revenue & Demand Trend</h3>
+              <p class="text-xs text-slate-400">Comparison of daily sales vs previous week</p>
+            </div>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-slate-800 px-3 py-1 rounded-xl">Weekly View</span>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="revenueAnalyticsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Distribution Doughnut Chart -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Sales by Category</h3>
+            <p class="text-xs text-slate-400">Volume breakdown by produce type</p>
+          </div>
+          <div class="h-64 relative flex items-center justify-center">
+            <canvas id="categoryPieChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Orders Table -->
+      <div id="ordersSection" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+        
+        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Recent Customer Orders</h3>
+            <p class="text-xs text-slate-400">Real-time fulfillment tracking for 2-hour express delivery</p>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="flex items-center gap-1.5 text-xs font-semibold">
+            <button class="order-status-tab px-3 py-1.5 rounded-xl bg-emerald-600 text-white transition" data-status="all">All</button>
+            <button class="order-status-tab px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition" data-status="transit">In Transit</button>
+            <button class="order-status-tab px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition" data-status="delivered">Delivered</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-400 uppercase font-bold text-[10px] tracking-wider">
+              <tr>
+                <th class="p-4 pl-6">Order ID</th>
+                <th class="p-4">Customer</th>
+                <th class="p-4">Items / Basket</th>
+                <th class="p-4">Total</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 pr-6 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              
+              <!-- Order 1 -->
+              <tr class="order-table-row hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition" data-status="transit">
+                <td class="p-4 pl-6 font-bold text-slate-900 dark:text-white">#FM-9482</td>
+                <td class="p-4">
+                  <div class="flex items-center gap-2">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+                    <span class="font-bold text-slate-800 dark:text-slate-200">Elena Rostova</span>
+                  </div>
+                </td>
+                <td class="p-4 text-slate-600 dark:text-slate-300">Family Harvest Crate (14 items)</td>
+                <td class="p-4 font-black text-slate-900 dark:text-white">$39.99</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center gap-1 w-max">
+                    <i class="fa-solid fa-truck-fast text-[9px]"></i> Out for Delivery
+                  </span>
+                </td>
+                <td class="p-4 pr-6 text-right">
+                  <button onclick="showToast('Invoice #FM-9482', 'Printing order invoice...', 'info')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white rounded-lg text-[11px] font-bold transition">
+                    Invoice
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Order 2 -->
+              <tr class="order-table-row hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition" data-status="delivered">
+                <td class="p-4 pl-6 font-bold text-slate-900 dark:text-white">#FM-9481</td>
+                <td class="p-4">
+                  <div class="flex items-center gap-2">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+                    <span class="font-bold text-slate-800 dark:text-slate-200">Chef Marcus (Bistro)</span>
+                  </div>
+                </td>
+                <td class="p-4 text-slate-600 dark:text-slate-300">Commercial Kitchen Tier (50kg)</td>
+                <td class="p-4 font-black text-slate-900 dark:text-white">$189.00</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 w-max">
+                    <i class="fa-solid fa-circle-check text-[9px]"></i> Delivered 7:30 AM
+                  </span>
+                </td>
+                <td class="p-4 pr-6 text-right">
+                  <button onclick="showToast('Invoice #FM-9481', 'Printing order invoice...', 'info')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white rounded-lg text-[11px] font-bold transition">
+                    Invoice
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Order 3 -->
+              <tr class="order-table-row hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition" data-status="transit">
+                <td class="p-4 pl-6 font-bold text-slate-900 dark:text-white">#FM-9480</td>
+                <td class="p-4">
+                  <div class="flex items-center gap-2">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=60&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover" />
+                    <span class="font-bold text-slate-800 dark:text-slate-200">David Miller</span>
+                  </div>
+                </td>
+                <td class="p-4 text-slate-600 dark:text-slate-300">Organic Tomatoes, Honey, Lettuce</td>
+                <td class="p-4 font-black text-slate-900 dark:text-white">$19.28</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center gap-1 w-max">
+                    <i class="fa-solid fa-box text-[9px]"></i> Packing at Hub
+                  </span>
+                </td>
+                <td class="p-4 pr-6 text-right">
+                  <button onclick="showToast('Invoice #FM-9480', 'Printing order invoice...', 'info')" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white rounded-lg text-[11px] font-bold transition">
+                    Invoice
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Inventory Low Stock & Inquiries Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Inventory Low Stock Alerts -->
+        <div id="inventorySection" class="lg:col-span-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Harvest Stock Level Alerts</h3>
+            <span class="text-[11px] text-red-500 font-bold bg-red-50 dark:bg-red-950/40 px-2.5 py-0.5 rounded-full">3 SKUs Need Reorder</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl flex items-center justify-between">
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white">Organic Hass Avocados</h5>
+                <p class="text-[11px] text-slate-400">Current Stock: 14 pcs &bull; Min Threshold: 50 pcs</p>
+              </div>
+              <button onclick="triggerRestock('Organic Hass Avocados')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                Restock
+              </button>
+            </div>
+
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl flex items-center justify-between">
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white">Genovese Italian Basil</h5>
+                <p class="text-[11px] text-slate-400">Current Stock: 6 bunches &bull; Min Threshold: 25 bunches</p>
+              </div>
+              <button onclick="triggerRestock('Genovese Italian Basil')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                Restock
+              </button>
+            </div>
+
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl flex items-center justify-between">
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white">Wildflower Raw Blossom Honey</h5>
+                <p class="text-[11px] text-slate-400">Current Stock: 8 jars &bull; Min Threshold: 20 jars</p>
+              </div>
+              <button onclick="triggerRestock('Wildflower Raw Blossom Honey')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                Restock
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Commercial Inquiries Inbox -->
+        <div id="inquiriesSection" class="lg:col-span-6 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Recent Bulk Wholesale Inquiries</h3>
+            <span class="text-xs text-emerald-600 font-bold">2 New Pending</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-700/60 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-slate-900 dark:text-white">Green Leaf Organic Bistro</strong>
+                <span class="text-[10px] text-slate-400">20 mins ago</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-[11px]">Requested weekly quote for 40kg vine cherry tomatoes and 15kg hydroponic lettuce.</p>
+              <div class="pt-1 flex gap-2">
+                <button onclick="showToast('Quote Sent', 'Dispatched wholesale price catalog to Green Leaf Bistro.', 'success')" class="px-3 py-1 bg-emerald-600 text-white rounded-lg text-[11px] font-bold">Send Quote</button>
+                <button onclick="showToast('Customer Contacted', 'Opening contact phone details...', 'info')" class="px-3 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold">Call Back</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-700/60 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-slate-900 dark:text-white">Artisan Bakery & Deli</strong>
+                <span class="text-[10px] text-slate-400">2 hours ago</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-[11px]">Inquiring about raw blossom honey bulk 20kg pails and organic walnut crates.</p>
+              <div class="pt-1 flex gap-2">
+                <button onclick="showToast('Quote Sent', 'Dispatched honey wholesale sheet.', 'success')" class="px-3 py-1 bg-emerald-600 text-white rounded-lg text-[11px] font-bold">Send Quote</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard-charts.js"></script>
+</body>
+</html>

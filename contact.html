@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & Bulk Order Enquiries | FreshMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2 sm:gap-4">
+        <a href="index.html" class="brand-logo-container group">
+          <div class="brand-icon-box group-hover:scale-105 transition-transform duration-300">
+            <i class="fa-solid fa-leaf text-white text-base"></i>
+          </div>
+          <span class="brand-logo-text text-xl sm:text-2xl"><span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm text-slate-700 dark:text-slate-200">
+          <a href="index.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Home</a>
+          <a href="about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">About Us</a>
+          <a href="products.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Products</a>
+          <a href="farm-sourcing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Farm Sourcing</a>
+          <a href="seasonal-guide.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Seasonal Guide</a>
+          <a href="pricing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Pricing</a>
+          <a href="blog.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Blog</a>
+          <a href="contact.html" class="text-emerald-600 dark:text-emerald-400 font-bold py-2 transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button type="button" class="rtl-toggle-btn px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 transition">
+            <i class="fa-solid fa-right-left text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+            <span class="rtl-toggle-label text-[11px]">LTR</span>
+          </button>
+          <button type="button" class="theme-toggle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+            <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+          </button>
+          <button type="button" class="cart-drawer-open-btn relative p-2 sm:px-3.5 sm:py-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 rounded-xl text-emerald-700 dark:text-emerald-300 font-semibold text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-basket-shopping text-sm sm:text-base text-emerald-600"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span class="cart-badge-count absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">3</span>
+          </button>
+          <a href="login.html" class="hidden md:inline-flex px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-white dark:text-slate-900 text-white text-xs font-bold transition items-center gap-1.5">
+            <i class="fa-solid fa-user text-xs"></i><span>Sign In</span>
+          </a>
+          <button type="button" class="mobile-menu-open-btn lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer & Cart -->
+  <div class="mobile-nav-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="mobile-nav-drawer fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between overflow-y-auto">
+    <div class="p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+          <span class="brand-logo-text text-xl"><span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span></span>
+        </a>
+        <button class="mobile-menu-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="mt-6 flex flex-col space-y-2 text-sm font-medium">
+        <a href="index.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+        <a href="products.html" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Products</a>
+        <a href="contact.html" class="p-2 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-600 font-bold">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="cart-drawer-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="cart-drawer fixed top-0 right-0 bottom-0 w-96 max-w-[90vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900 dark:text-white text-base">Your Fresh Basket</h3>
+      <button class="cart-drawer-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items-container" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+    <div class="p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+      <div class="flex items-center justify-between mb-4 text-sm font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$14.27</span>
+      </div>
+      <a href="contact.html" class="block w-full py-3 bg-emerald-600 text-white font-bold text-sm text-center rounded-2xl">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Header Banner -->
+  <section class="py-16 bg-gradient-to-b from-emerald-50 dark:from-emerald-950/20 to-transparent border-b border-slate-100 dark:border-slate-800 text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">Get in Touch</span>
+      <h1 class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">Bulk Orders & Customer Support</h1>
+      <p class="text-base text-slate-600 dark:text-slate-300 mt-3 max-w-2xl mx-auto">
+        Have questions about custom restaurant supplies, wedding organic catering, or delivery schedules? Our farm concierges are ready to help.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact & Bulk Enquiry Section -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Contact Information & Map -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Farm Store & Headquarters</h3>
+            
+            <div class="space-y-4 text-xs text-slate-600 dark:text-slate-300">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-sm flex-shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <strong class="block text-slate-900 dark:text-white">Main Market & Distribution:</strong>
+                  <span>742 Harvest Lane, Green Valley Eco-Hub, OR 97201</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-sm flex-shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <strong class="block text-slate-900 dark:text-white">Direct Phone & WhatsApp:</strong>
+                  <span>+1 (800) 456-FRESH &bull; +1 (503) 892-3341</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-sm flex-shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <strong class="block text-slate-900 dark:text-white">Email Inquiries:</strong>
+                  <span>orders@freshmart.organic &bull; wholesale@freshmart.organic</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-sm flex-shrink-0">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <strong class="block text-slate-900 dark:text-white">Operating Hours:</strong>
+                  <span>Monday - Sunday: 5:00 AM - 9:00 PM PST</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stylized Map Container -->
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 h-48 relative bg-slate-100 dark:bg-slate-800">
+              <iframe title="Market Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d44747.24584284898!2d-122.682054!3d45.515232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54950b0b7da97427%3A0x1c36b9e6f6d18591!2sPortland%2C%20OR!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Order Enquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-6">
+            <div>
+              <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Fast Quotation</span>
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white mt-1">Bulk Produce & Commercial Inquiry</h2>
+              <p class="text-xs text-slate-500 mt-1">Fill out your requirements below and our farm team will contact you within 2 hours with customized wholesale pricing.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); showToast('Inquiry Dispatched', 'Thank you! Our farm team will contact you with wholesale pricing within 2 hours.', 'success');" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Your Full Name *</label>
+                  <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Business / Organization Name</label>
+                  <input type="text" placeholder="Bistro Cafe or Household" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
+                  <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
+                  <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estimated Weekly Volume</label>
+                  <select class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white">
+                    <option>10 kg - 25 kg (Small Cafe / Event)</option>
+                    <option>25 kg - 100 kg (Restaurant Regular)</option>
+                    <option>100 kg - 500 kg+ (Commercial Grocer / Chain)</option>
+                    <option>One-Time Special Event / Catering</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Delivery Pincode *</label>
+                  <input type="text" required placeholder="97201" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Produce Types Needed & Special Notes</label>
+                <textarea rows="4" placeholder="List desired crops (e.g. 20kg heirloom tomatoes, 10 bunches basil, organic avocados)..." class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-lg shadow-emerald-600/30 transition hover:scale-[1.01]">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Bulk Enquiry
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800 text-center text-xs text-slate-500">
+    <a href="index.html" class="brand-logo-container mb-4">
+      <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+      <span class="brand-logo-text text-xl"><span class="text-white">Fresh</span><span class="text-emerald-400">Mart</span></span>
+    </a>
+    <p class="mt-2">&copy; 2026 FreshMart Organic Market. All Rights Reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

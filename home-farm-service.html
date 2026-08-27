@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm-to-Table Subscription & B2B Organic Supply | FreshMart</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2 sm:gap-4">
+        
+        <!-- Brand Logo (Single-Line Compulsory Logo with Icon) -->
+        <div class="flex items-center flex-shrink-0">
+          <a href="index.html" class="brand-logo-container group">
+            <div class="brand-icon-box group-hover:scale-105 transition-transform duration-300">
+              <i class="fa-solid fa-leaf text-white text-base"></i>
+            </div>
+            <span class="brand-logo-text text-xl sm:text-2xl">
+              <span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm text-slate-700 dark:text-slate-200">
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition font-bold text-emerald-600 dark:text-emerald-400">
+              Home <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition"></i>
+            </button>
+            <div class="absolute top-full left-0 w-56 bg-white dark:bg-slate-900 shadow-xl rounded-2xl border border-slate-100 dark:border-slate-800 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
+              <a href="index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-xs transition">
+                <i class="fa-solid fa-store"></i> Home 1 - Superstore Market
+              </a>
+              <a href="home-farm-service.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                <i class="fa-solid fa-wheat-awn"></i> Home 2 - Farm Subscription
+              </a>
+            </div>
+          </div>
+
+          <a href="about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">About Us</a>
+          <a href="products.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Products</a>
+          <a href="farm-sourcing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Farm Sourcing</a>
+          <a href="seasonal-guide.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Seasonal Guide</a>
+          <a href="pricing.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Subscription Plans</a>
+          <a href="blog.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Blog</a>
+          <a href="contact.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2 transition">Contact</a>
+        </nav>
+
+        <!-- Right Header Actions (Optimized for 360px, 720px, 1024px) -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- LTR / RTL Direction Switcher -->
+          <button type="button" class="rtl-toggle-btn px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 transition">
+            <i class="fa-solid fa-right-left text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+            <span class="rtl-toggle-label text-[11px]">LTR</span>
+          </button>
+
+          <!-- Dark / Light Mode Switcher -->
+          <button type="button" class="theme-toggle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-moon text-sm theme-icon-moon"></i>
+            <i class="fa-solid fa-sun text-sm text-amber-400 theme-icon-sun hidden"></i>
+          </button>
+
+          <!-- Cart Drawer Button -->
+          <button type="button" class="cart-drawer-open-btn relative p-2 sm:px-3.5 sm:py-2 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/80 rounded-xl text-emerald-700 dark:text-emerald-300 font-semibold text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-basket-shopping text-sm sm:text-base text-emerald-600"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span class="cart-badge-count absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md">3</span>
+          </button>
+
+          <!-- Sign In (Desktop) -->
+          <a href="login.html" class="hidden md:inline-flex px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-white dark:text-slate-900 dark:hover:bg-emerald-400 text-white text-xs font-bold transition items-center gap-1.5">
+            <i class="fa-solid fa-user text-xs"></i>
+            <span>Sign In</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" class="mobile-menu-open-btn lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center transition">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="mobile-nav-drawer fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between overflow-y-auto">
+    <div class="p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-leaf text-white text-base"></i>
+          </div>
+          <span class="brand-logo-text text-xl">
+            <span class="brand-fresh">Fresh</span><span class="brand-mart">Mart</span>
+          </span>
+        </a>
+        <button class="mobile-menu-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <nav class="mt-6 flex flex-col space-y-1 text-sm font-medium">
+        <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-store w-5 text-center"></i> Home (Superstore)
+        </a>
+        <a href="home-farm-service.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-600 font-bold">
+          <i class="fa-solid fa-wheat-awn w-5 text-center"></i> Home (Farm Service)
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-seedling w-5 text-center"></i> About Us
+        </a>
+        <a href="products.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-carrot w-5 text-center"></i> Products
+        </a>
+        <a href="pricing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-box-open w-5 text-center"></i> Subscription Plans
+        </a>
+        <a href="contact.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-envelope w-5 text-center"></i> B2B Wholesale Contact
+        </a>
+      </nav>
+    </div>
+    <div class="p-6 border-t border-slate-100 dark:border-slate-800">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="login.html" class="py-2 px-3 bg-emerald-600 text-white rounded-xl text-xs font-bold text-center">Sign In</a>
+        <a href="register.html" class="py-2 px-3 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white rounded-xl text-xs font-bold text-center">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50"></div>
+  <div class="cart-drawer fixed top-0 right-0 bottom-0 w-96 max-w-[90vw] bg-white dark:bg-slate-900 z-50 shadow-2xl flex flex-col justify-between">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900 dark:text-white text-base">Your Fresh Basket</h3>
+      <button class="cart-drawer-close-btn w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items-container" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+    <div class="p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+      <div class="flex items-center justify-between mb-4 text-sm font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$14.27</span>
+      </div>
+      <a href="contact.html" class="block w-full py-3 bg-emerald-600 text-white font-bold text-sm text-center rounded-2xl">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Hero Section (Niche Farm-to-Table Subscription) -->
+  <section class="relative pt-12 pb-20 md:py-24 bg-gradient-to-b from-emerald-100/40 via-white to-slate-50 dark:from-emerald-950/30 dark:via-slate-900 dark:to-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-600/20">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Weekly Organic Box Subscriptions & Wholesale Supply</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+            Your Personal Farm Harvest, <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-lime-500">Delivered Every Tuesday.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
+            Customize your family's weekly organic vegetable, fruit, and artisan dairy box. Never run out of clean, pesticide-free food again.
+          </p>
+
+          <!-- Interactive Pincode Checker -->
+          <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
+            <form class="pincode-check-form flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-location-crosshairs absolute left-3.5 top-3.5 text-emerald-500 text-sm"></i>
+                <input type="text" placeholder="Enter postal code (e.g. 97201)" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" required />
+              </div>
+              <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-600/20 transition whitespace-nowrap">
+                Check Delivery Zone
+              </button>
+            </form>
+            <div class="pincode-result mt-3 hidden"></div>
+          </div>
+
+          <div class="flex items-center gap-6 justify-center lg:justify-start text-xs text-slate-500 pt-2">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Pause or cancel anytime</span>
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Free returnable crate system</span>
+          </div>
+        </div>
+
+        <!-- Visual Harvest Box Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800">
+            <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=800&auto=format&fit=crop&q=80" alt="Weekly Organic Harvest Box" class="w-full h-[460px] object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Most Popular</span>
+              <h3 class="text-xl font-bold">The Family Harvest Crate</h3>
+              <p class="text-xs text-slate-300 mt-1">12-14 varieties of fresh vegetables, 3 seasonal fruits & fresh cut herbs.</p>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-2xl font-black text-emerald-400">$39.99 <span class="text-xs font-normal text-slate-300">/ week</span></span>
+                <a href="pricing.html" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-xl text-xs transition">Subscribe</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Farm-to-Fork Process -->
+  <section class="py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Traceable Journey</span>
+        <h2 class="text-3xl font-black text-slate-900 dark:text-white mt-1">From Soil to Your Doorstep in 6 Hours</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+        
+        <!-- Step 1 -->
+        <div class="text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl font-black mx-auto shadow-sm">
+            1
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Sunrise Harvest</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Partner farmers hand-pick produce at 5:00 AM when moisture and natural sugars are at their peak.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl font-black mx-auto shadow-sm">
+            2
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Quality Inspection</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Every item is cleaned with filtered spring water and inspected for zero synthetic pesticide traces.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl font-black mx-auto shadow-sm">
+            3
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Eco Crate Packing</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Packed into insulated reusable crates lined with 100% natural biodegradable wool pads.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl font-black mx-auto shadow-sm">
+            4
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Zero-Emission Drop</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Delivered directly to your porch via our 100% electric temperature-controlled fleet before noon.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Wholesale Supply Service -->
+  <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Commercial Services</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+            Wholesale Organic Produce For Restaurants, Cafes & Juice Bars.
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Supplying over 180 fine dining restaurants and organic grocers with customized bulk crates, guaranteed daily delivery schedules, and dedicated account managers.
+          </p>
+
+          <ul class="space-y-3 text-xs text-slate-300">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i> Bulk pricing tiers with 30-day corporate credit terms</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i> Custom cut herbs and specialty heirloom crops on demand</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i> Full organic origin documentation for your menu certification</li>
+          </ul>
+
+          <div class="pt-2">
+            <a href="contact.html" class="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-2xl text-xs transition">
+              <i class="fa-solid fa-file-invoice"></i> Request Commercial Catalog & Sample Box
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=80" alt="Restaurant Kitchen" class="w-full h-56 object-cover rounded-3xl shadow-lg" />
+            <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=500&auto=format&fit=crop&q=80" alt="Fresh Produce Crates" class="w-full h-56 object-cover rounded-3xl shadow-lg mt-6" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800 text-xs">
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box"><i class="fa-solid fa-leaf text-white"></i></div>
+          <span class="brand-logo-text text-xl"><span class="text-white">Fresh</span><span class="text-emerald-400">Mart</span></span>
+        </a>
+        <div class="flex items-center gap-6">
+          <a href="about.html" class="hover:text-white">About</a>
+          <a href="products.html" class="hover:text-white">Products</a>
+          <a href="pricing.html" class="hover:text-white">Pricing</a>
+          <a href="contact.html" class="hover:text-white">Contact</a>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-500 mt-6">&copy; 2026 FreshMart Organics. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
